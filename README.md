@@ -7,8 +7,9 @@ The design is the main site's: same stylesheet, scripts, fonts and images, and e
 - **Header:** the CareerTiQ logo only (it links to this page). No menu, search or Get in Touch, on desktop or phone.
 - **Breadcrumb:** GenAI Nexus Fellowship only.
 - **Related programs:** removed.
-- **Footer:** the main site's footer design with the Contact column (phone, email, address), the company line with the partner logos, the social icons, and Terms, Privacy and Refund. The columns for other programs and the CareerTiQ links (About Us, Partners, Hire From Us, Events, Blog, Contact Us) were removed.
+- **Footer:** the main site's footer design with GenAI Nexus section links (The fellowship, Outcomes, Admissions), the Contact column (phone, email, address), the company line with the partner logos, the social icons, and Terms, Privacy and Refund. The columns for other programs and the CareerTiQ links (About Us, Partners, Hire From Us, Events, Blog, Contact Us) were removed.
 - "Hire from the fellowship" opens the enquiry form on this page.
+- **Mentor talks row:** slides one video at a time every 3.5 seconds and loops; it holds while someone hovers, touches or plays a talk.
 - **Phones:** the photos don't pan while scrolling on touch screens (they still do with a mouse or trackpad), so scrolling stays smooth.
 
 The only links that leave the site are the phone number, the email address and the social profiles.
@@ -40,7 +41,7 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 ## Editing for Cohort 2
 
 - Edit the text in `index.html`.
-- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `2f5edb7b`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
+- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `3278e7af`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
 - The header and footer are the same in all four HTML files; change them in each.
 
 ## Check before launch

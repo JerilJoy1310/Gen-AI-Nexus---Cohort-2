@@ -310,6 +310,27 @@
     on(track, 'scroll', function () { window.requestAnimationFrame(sync); }, { passive: true });
     on(window, 'resize', sync);
     sync();
+    // data-autoplay="ms": moves one card at a time and loops; holds while the reader hovers, touches or focuses the row,
+    // while a talk is playing, when the row is off screen, and for visitors who prefer reduced motion
+    var every = parseInt(c.getAttribute('data-autoplay'), 10);
+    if (every && !(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) {
+      var held = false, seen = !('IntersectionObserver' in window), resume = null;
+      var cardW = function () { var f = track.firstElementChild; return f ? f.getBoundingClientRect().width + (parseFloat(getComputedStyle(track).columnGap) || 0) : step(); };
+      var hold = function () { held = true; clearTimeout(resume); };
+      var later = function (ms) { clearTimeout(resume); resume = setTimeout(function () { held = false; }, ms); };
+      on(c, 'pointerenter', function (e) { if (e.pointerType === 'mouse') hold(); });
+      on(c, 'pointerleave', function (e) { if (e.pointerType === 'mouse') later(800); });
+      on(c, 'focusin', hold);
+      on(c, 'focusout', function () { later(800); });
+      on(track, 'touchstart', hold, { passive: true });
+      on(track, 'touchend', function () { later(6000); }, { passive: true });
+      if (!seen) new IntersectionObserver(function (es) { seen = es[0].isIntersecting; }, { threshold: 0.35 }).observe(track);
+      setInterval(function () {
+        if (held || !seen || document.hidden || $('iframe', track)) return;
+        if (track.scrollLeft + track.clientWidth >= track.scrollWidth - 4) track.scrollTo({ left: 0, behavior: 'smooth' });
+        else track.scrollBy({ left: cardW(), behavior: 'smooth' });
+      }, every);
+    }
   });
 
   /* ------------------------------------------------------------ click-to-play videos (poster first, player on demand) */

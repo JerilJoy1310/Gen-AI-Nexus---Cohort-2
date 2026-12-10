@@ -1,21 +1,23 @@
 # GenAI Nexus Fellowship – Cohort 2
 
-A standalone copy of the GenAI Nexus Fellowship page from the CareerTiQ website ([JerilJoy1310/CareerTiQ](https://github.com/JerilJoy1310/CareerTiQ), `dist/genai-nexus.html` at commit `4e3fc19`), so Cohort 2 can be hosted on its own.
+A standalone site for Cohort 2 of the GenAI Nexus Fellowship, made from the GenAI Nexus page of the CareerTiQ website ([JerilJoy1310/CareerTiQ](https://github.com/JerilJoy1310/CareerTiQ), `dist/genai-nexus.html` at commit `4e3fc19`).
 
-The design is the main site's: same stylesheet, scripts, fonts and images, and every GenAI Nexus section is exactly as it is on the main site. The page shows only the GenAI Nexus Fellowship:
+The design is the main site's: same stylesheet, scripts, fonts and images, and every GenAI Nexus section is exactly as it is on the main site. The site shows only the GenAI Nexus Fellowship, and no link leads to the main CareerTiQ site:
 
-- **Header:** the CareerTiQ logo only. The menu (Programs, Partners, For Institutions, Hire From Us, Resources, About Us), the program search, Get in Touch and the mobile menu were removed.
-- **Breadcrumb:** Home › GenAI Nexus Fellowship.
-- **Related programs:** the cards for other programs at the bottom were removed.
+- **Header:** the CareerTiQ logo only (it links to this page). No menu, search or Get in Touch, on desktop or phone.
+- **Breadcrumb:** GenAI Nexus Fellowship only.
+- **Related programs:** removed.
+- **Footer:** the main site's footer design with the Contact column (phone, email, address), the company line with the partner logos, the social icons, and Terms, Privacy and Refund. The columns for other programs and the CareerTiQ links (About Us, Partners, Hire From Us, Events, Blog, Contact Us) were removed.
+- "Hire from the fellowship" opens the enquiry form on this page.
 - **Phones:** the photos don't pan while scrolling on touch screens (they still do with a mouse or trackpad), so scrolling stays smooth.
-- **Footer:** the main site's footer design and logos, without other programs: the Schools, Program types and Popular programs columns and the For Institutions link were removed, and the company line keeps the partner logos but no longer lists other programs. The contact column (phone, email, address) is headed Contact.
 
-The logo and the footer's company links (About Us, Work with us, Partners, UNITEC, Hire From Us, Events, Blog, Contact Us, legal pages) go to the main site at `https://ctiq.vercel.app/`.
+The only links that leave the site are the phone number, the email address and the social profiles.
 
 ## Files
 
-- `index.html` – the page.
-- `assets/` – only the CSS, scripts, fonts and images this page uses.
+- `index.html` – the GenAI Nexus page.
+- `terms.html`, `privacy.html`, `refund.html` – CareerTiQ's legal pages, copied from the main site with this site's header and footer, so the forms' Privacy Policy link stays on this site.
+- `assets/` – only the CSS, scripts, fonts and images these pages use.
 - `vercel.json` – serves the folder as it is (no build step), sends `/genai-nexus.html` to `/`, and sets the same browser caching as the main site.
 
 ## Hosting on Vercel
@@ -38,8 +40,8 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 ## Editing for Cohort 2
 
 - Edit the text in `index.html`.
-- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `d8f0a22d`) to a new value everywhere in `index.html`. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
-- To send the links to another main-site address (for example `https://careertiq.com/` once it serves the new site), replace `https://ctiq.vercel.app/` in `index.html`.
+- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `2f5edb7b`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
+- The header and footer are the same in all four HTML files; change them in each.
 
 ## Check before launch
 

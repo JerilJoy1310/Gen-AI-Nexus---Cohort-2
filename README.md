@@ -4,13 +4,13 @@ A standalone copy of the GenAI Nexus Fellowship page from the CareerTiQ website 
 
 The design is the main site's: same stylesheet, scripts, fonts and images, and every GenAI Nexus section is exactly as it is on the main site. The page shows only the GenAI Nexus Fellowship:
 
-- **Header:** the CareerTiQ logo and the Get in Touch button. The menu (Programs, Partners, For Institutions, Hire From Us, Resources, About Us) and the program search were removed, here and in the mobile menu.
+- **Header:** the CareerTiQ logo only. The menu (Programs, Partners, For Institutions, Hire From Us, Resources, About Us), the program search, Get in Touch and the mobile menu were removed.
 - **Breadcrumb:** Home › GenAI Nexus Fellowship.
 - **Related programs:** the cards for other programs at the bottom were removed.
 - **Phones:** the photos don't pan while scrolling on touch screens (they still do with a mouse or trackpad), so scrolling stays smooth.
-- **Footer:** the same as on the main site, logos included. The names of other programs and schools (and For Institutions) are plain text, not links.
+- **Footer:** the main site's footer design and logos, without other programs: the Schools, Program types and Popular programs columns and the For Institutions link were removed, and the company line keeps the partner logos but no longer lists other programs. The contact column (phone, email, address) is headed Contact.
 
-The logo, Get in Touch and the footer's company links (About Us, Partners, Hire From Us, Events, Blog, Contact, legal pages) go to the main site at `https://ctiq.vercel.app/`.
+The logo and the footer's company links (About Us, Work with us, Partners, UNITEC, Hire From Us, Events, Blog, Contact Us, legal pages) go to the main site at `https://ctiq.vercel.app/`.
 
 ## Files
 

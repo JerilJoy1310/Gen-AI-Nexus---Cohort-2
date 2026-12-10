@@ -55,7 +55,7 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 
 ## Google Analytics 4
 
-Put the GA4 measurement ID (Admin › Data streams › your web stream, it starts with `G-`) in `ga4` in `assets/js/config.js`. Until it is set, nothing loads from Google. Once set, GA4 records page views, scrolling and outbound clicks (enhanced measurement), plus:
+The GA4 property "GenAI Nexus Fellowship – Cohort 2" (web stream "GenAI Nexus Cohort 2", measurement ID `G-0VCNGH0ZZ2`) is set in `ga4` in `assets/js/config.js`. Clear that value to switch analytics off. GA4 records page views, scrolling and outbound clicks (enhanced measurement), plus:
 
 - `generate_lead` when the Apply for Cohort 2 form or the brochure form is sent (`lead_source`: `apply_cohort_2_form` or `brochure_form`). Mark it as a key event in GA4 (Admin › Events).
 - `apply_click` on any Apply link, `brochure_open`, `video_play` (mentor talks and fellow stories, with the video title) and `contact_click` (phone or email).

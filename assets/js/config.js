@@ -6,5 +6,5 @@
 window.CTQ_CONFIG = {
   formEndpoint: "https://api.web3forms.com/submit",
   // Google Analytics 4 measurement ID (Admin > Data streams > your web stream), e.g. "G-ABC123XYZ". Empty = no analytics.
-  ga4: ""
+  ga4: "G-0VCNGH0ZZ2"
 };

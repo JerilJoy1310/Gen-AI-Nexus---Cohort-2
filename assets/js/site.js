@@ -3,6 +3,32 @@
   'use strict';
 
   var CONFIG = Object.assign({ formEndpoint: '' }, window.CTQ_CONFIG || {});
+
+  /* ------------------------------------------------------------ Google Analytics 4 (ID in config.js): page views, scrolls and
+     outbound clicks come from GA4's enhanced measurement; the key actions below are sent as events */
+  var GA4 = String(CONFIG.ga4 || '').trim();
+  var track = function () {};
+  if (/^G-[A-Z0-9]+$/i.test(GA4)) {
+    window.dataLayer = window.dataLayer || [];
+    window.gtag = window.gtag || function () { window.dataLayer.push(arguments); };
+    window.gtag('js', new Date());
+    window.gtag('config', GA4);
+    var gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=' + encodeURIComponent(GA4);
+    document.head.appendChild(gaScript);
+    track = function (name, params) { window.gtag('event', name, params || {}); };
+  }
+  document.addEventListener('click', function (e) {
+    var el = e.target.closest && e.target.closest('a, button');
+    if (!el) return;
+    var href = el.getAttribute('href') || '';
+    if (/#enquire$/.test(href)) track('apply_click', { link_text: (el.textContent || '').trim().slice(0, 60) });
+    else if (el.hasAttribute('data-brochure')) track('brochure_open', { program: el.getAttribute('data-brochure') });
+    else if (el.hasAttribute('data-yt')) track('video_play', { video_title: el.getAttribute('data-yt-title') || el.getAttribute('data-yt') });
+    else if (href.indexOf('tel:') === 0) track('contact_click', { method: 'phone' });
+    else if (href.indexOf('mailto:') === 0) track('contact_click', { method: 'email' });
+  }, true);
   var PROGRAMS = [{"n":"GenAI Nexus Fellowship","u":"index.html","s":"DeepTech","t":"Fellowship","k":"genai nexus fellowship deeptech fellowship careertiq's flagship genai fellowship: an elite genai talent pipeline built on gcc practitioner leadership and anchored by an academic immersion at iiit hyderabad. 14 weeks and 240 hours; 50 fellows were selected from 4,000+ applications for the first cohort. 14 weeks · 240 hours online + iiit-h + gcc genai fellowship · gcc hiring partners iiit hyderabad"}];
   var CONTACT = {"phone": "+91 93452 28030", "email": "info@careertiq.com"};
 
@@ -509,7 +535,7 @@
       if (dial) params.append('dial_code', dial.textContent.trim());
       if (btn) { btn.disabled = true; btn.dataset.label = btn.textContent; btn.textContent = 'Sending…'; }
       fetch(CONFIG.formEndpoint, { method: 'POST', mode: 'no-cors', body: params })
-        .then(function () { showStatus(form, kind, data, true); form.reset(); })
+        .then(function () { showStatus(form, kind, data, true); track('generate_lead', { lead_source: kind === 'nexus' ? 'apply_cohort_2_form' : kind + '_form', program: 'GenAI Nexus Fellowship' }); form.reset(); })
         .catch(function () {
           var fail = { get: function (k) { return data.get(k); } };
           showStatus(form, kind, fail, false);

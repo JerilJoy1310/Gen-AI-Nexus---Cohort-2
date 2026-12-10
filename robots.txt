@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://genainexusfellowship.careertiq.com/sitemap.xml

@@ -42,10 +42,25 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 ## Editing for Cohort 2
 
 - Edit the text in `index.html`.
-- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `0bdd7ed8`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
+- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `5c76ce08`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
 - The header and footer are the same in all four HTML files; change them in each.
+
+## Search and sharing
+
+- Address: `https://genainexusfellowship.careertiq.com/` is the canonical address of the home page, and `robots.txt` and `sitemap.xml` point search engines at it. Requests to `genainexus.vercel.app` are redirected there permanently (`vercel.json`).
+- Title: "GenAI Nexus Fellowship Cohort 2: Admissions Open | CareerTiQ"; the description, Open Graph and Twitter tags describe Cohort 2.
+- Share image: `assets/brand/og-genai-nexus-cohort-2.jpg` (1200 × 630), used by LinkedIn, WhatsApp and X previews.
+- Structured data: Course (on this address) and FAQPage.
+- The Terms, Privacy and Refund pages are `noindex`, so only the main site's copies appear in search results.
+
+## Google Analytics 4
+
+Put the GA4 measurement ID (Admin › Data streams › your web stream, it starts with `G-`) in `ga4` in `assets/js/config.js`. Until it is set, nothing loads from Google. Once set, GA4 records page views, scrolling and outbound clicks (enhanced measurement), plus:
+
+- `generate_lead` when the Apply for Cohort 2 form or the brochure form is sent (`lead_source`: `apply_cohort_2_form` or `brochure_form`). Mark it as a key event in GA4 (Admin › Events).
+- `apply_click` on any Apply link, `brochure_open`, `video_play` (mentor talks and fellow stories, with the video title) and `contact_click` (phone or email).
 
 ## Check before launch
 
-- The canonical link and `og:url` still point to `https://careertiq.com/genai-nexus.html`, so search engines treat this page as a copy of the main site's page. Change them to this site's address if Cohort 2 should be indexed on its own.
 - After deploying, send one test enquiry from the live page and check it appears under Submissions in Web3Forms.
+- In Google Search Console, add the site and submit `https://genainexusfellowship.careertiq.com/sitemap.xml`.

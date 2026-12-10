@@ -203,7 +203,7 @@
     });
 
     /* ---------------------------------------------------------- photo parallax (pans inside its frame) */
-    if (!reduced) $$('.lp-hero img, .lp-feature__media img, .spot__media img, .lp-prog__media img, .lp-shot img, .ipp-coe__media img').forEach(function (img) {
+    if (!reduced && fine) $$('.lp-hero img, .lp-feature__media img, .spot__media img, .lp-prog__media img, .lp-shot img, .ipp-coe__media img').forEach(function (img) {
       if (img.closest('.spot__media--logo')) return;
       gsap.fromTo(img, { objectPosition: '50% 30%' }, { objectPosition: '50% 70%', ease: 'none', scrollTrigger: { trigger: img, start: 'top bottom', end: 'bottom top', scrub: true } });
     });

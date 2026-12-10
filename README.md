@@ -7,6 +7,7 @@ The design is the main site's: same stylesheet, scripts, fonts and images, and e
 - **Header:** the CareerTiQ logo and the Get in Touch button. The menu (Programs, Partners, For Institutions, Hire From Us, Resources, About Us) and the program search were removed, here and in the mobile menu.
 - **Breadcrumb:** Home › GenAI Nexus Fellowship.
 - **Related programs:** the cards for other programs at the bottom were removed.
+- **Phones:** the photos don't pan while scrolling on touch screens (they still do with a mouse or trackpad), so scrolling stays smooth.
 - **Footer:** the same as on the main site, logos included. The names of other programs and schools (and For Institutions) are plain text, not links.
 
 The logo, Get in Touch and the footer's company links (About Us, Partners, Hire From Us, Events, Blog, Contact, legal pages) go to the main site at `https://ctiq.vercel.app/`.
@@ -37,7 +38,7 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 ## Editing for Cohort 2
 
 - Edit the text in `index.html`.
-- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `3206f6aa`) to a new value everywhere in `index.html`. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
+- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `d8f0a22d`) to a new value everywhere in `index.html`. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
 - To send the links to another main-site address (for example `https://careertiq.com/` once it serves the new site), replace `https://ctiq.vercel.app/` in `index.html`.
 
 ## Check before launch

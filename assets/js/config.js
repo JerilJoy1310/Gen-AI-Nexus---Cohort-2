@@ -4,5 +4,5 @@
    which works with a Google Apps Script web app, Formspree, Getform or a CRM webhook.
    Leave it empty and forms show your phone number and email instead of sending. */
 window.CTQ_CONFIG = {
-  formEndpoint: ""
+  formEndpoint: "https://api.web3forms.com/submit"
 };

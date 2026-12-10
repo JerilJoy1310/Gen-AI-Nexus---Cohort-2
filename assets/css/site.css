@@ -2022,3 +2022,7 @@ bi-w { white-space: nowrap; }
   .lp-banner--video .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
   .lp-banner--video .fact:nth-child(3) { padding-left: 0; border-left: 0; }
 }
+/* Cohort 2: when Eligibility and Key dates stack (720-1079px, e.g. phones on "Desktop site"), Key dates sits centred */
+@media (min-width: 720px) and (max-width: 1079px) {
+  .lp-elig > :last-child { width: fit-content; max-width: 100%; margin-inline: auto; }
+}

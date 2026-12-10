@@ -42,7 +42,7 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 ## Editing for Cohort 2
 
 - Edit the text in `index.html`.
-- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `5c76ce08`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
+- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `b9b41885`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
 - The header and footer are the same in all four HTML files; change them in each.
 
 ## Search and sharing

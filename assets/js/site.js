@@ -110,7 +110,7 @@
   function goSearch(q) {
     var h = q ? 'q-' + slugify(q) : '';
     if (onCatalogPage()) { location.hash = h || 'catalog'; }
-    else { location.href = 'https://ctiq.vercel.app/programs.html' + (h ? '#' + h : ''); }
+    else { location.href = 'index.html' + (h ? '#' + h : ''); }
   }
   $$('[data-search]').forEach(function (form) {
     var input = $('[data-search-input]', form);
@@ -124,7 +124,7 @@
       var html = hits.map(function (p) {
         return '<a href="' + p.u + '"><span>' + escapeHtml(p.s + ' · ' + p.t) + '</span><strong>' + escapeHtml(p.n) + '</strong></a>';
       }).join('');
-      html += '<a class="suggest__all" href="https://ctiq.vercel.app/programs.html#q-' + slugify(q) + '">' + (hits.length ? 'See all results for' : 'Search programs for') + ' “' + escapeHtml(q) + '”</a>';
+      html += '<a class="suggest__all" href="index.html#q-' + slugify(q) + '">' + (hits.length ? 'See all results for' : 'Search programs for') + ' “' + escapeHtml(q) + '”</a>';
       box.innerHTML = html;
       box.hidden = false;
     }
@@ -146,7 +146,7 @@
     on(document, 'click', function (e) { if (!form.contains(e.target)) box.hidden = true; });
     on(box, 'click', function (e) {
       var a = e.target.closest('a');
-      if (a && onCatalogPage() && (a.getAttribute('href') || '').indexOf('https://ctiq.vercel.app/programs.html#') === 0) {
+      if (a && onCatalogPage() && (a.getAttribute('href') || '').indexOf('index.html#') === 0) {
         e.preventDefault(); box.hidden = true; closeDrawer();
         location.hash = a.getAttribute('href').split('#')[1];
       }
@@ -158,7 +158,7 @@
     e.preventDefault();
     var f = e.currentTarget;
     var v = function (n) { return (f.elements[n] && f.elements[n].value) || 'any'; };
-    location.href = 'https://ctiq.vercel.app/programs.html#filter-' + v('school') + '-' + v('partner') + '-' + v('type');
+    location.href = 'index.html#filter-' + v('school') + '-' + v('partner') + '-' + v('type');
   });
 
   /* ------------------------------------------------------------ catalogue filters */

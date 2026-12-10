@@ -5,6 +5,7 @@ A standalone site for Cohort 2 of the GenAI Nexus Fellowship, made from the GenA
 The design is the main site's: same stylesheet, scripts, fonts and images, and every GenAI Nexus section is exactly as it is on the main site. The site shows only the GenAI Nexus Fellowship, and no link leads to the main CareerTiQ site:
 
 - **Header:** the CareerTiQ logo only (it links to this page). No menu, search or Get in Touch, on desktop or phone.
+- **Banner:** from 900px wide up (including phones set to "Desktop site"), the text and the official film sit side by side in two equal columns, film on the right; on phones the film sits above the text.
 - **Breadcrumb:** GenAI Nexus Fellowship only.
 - **Related programs:** removed.
 - **Footer:** the main site's footer design with GenAI Nexus section links (The fellowship, Outcomes, Admissions), the Contact column (phone, email, address), the company line with the partner logos, the social icons, and Terms, Privacy and Refund. The columns for other programs and the CareerTiQ links (About Us, Partners, Hire From Us, Events, Blog, Contact Us) were removed.
@@ -41,7 +42,7 @@ Submissions are in the Web3Forms dashboard under Submissions and arrive by email
 ## Editing for Cohort 2
 
 - Edit the text in `index.html`.
-- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `3278e7af`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
+- If you change `assets/css/site.css` or a script in `assets/js/`, change the `?v=` value (now `0bdd7ed8`) to a new value everywhere in the four HTML files. Browsers keep those files for a year (see `vercel.json`), so a new value makes them fetch the changed file.
 - The header and footer are the same in all four HTML files; change them in each.
 
 ## Check before launch

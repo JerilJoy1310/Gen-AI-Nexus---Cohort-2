@@ -2012,3 +2012,13 @@ bi-w { white-space: nowrap; }
 @media (max-width: 719px) {
   .careers-teach { grid-template-columns: minmax(0, 1fr); padding: 20px; }
 }
+
+/* Cohort 2 banner: from 900px up (including phones on "Desktop site") the copy and the film sit side by side in two equal columns */
+@media (min-width: 900px) {
+  .lp-banner--video .banner__grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; }
+  .lp-banner--video .lp-hero { order: 0; max-width: none; }
+}
+@media (min-width: 900px) and (max-width: 1099px) {
+  .lp-banner--video .facts { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 18px; }
+  .lp-banner--video .fact:nth-child(3) { padding-left: 0; border-left: 0; }
+}
